@@ -33,5 +33,6 @@ namespace DMS.Domain.Entities
         public int FailedLoginAttempts { get; set; }
 
         public bool IsLocked { get; set; }
+        public DateTime? LockoutEndTime { get; set; }
     }
 }

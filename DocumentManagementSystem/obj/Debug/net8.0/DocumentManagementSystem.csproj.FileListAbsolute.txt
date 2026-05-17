@@ -134,6 +134,7 @@ D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\Microsoft.IdentityModel.Token
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\Microsoft.OpenApi.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\Microsoft.SqlServer.Server.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\Newtonsoft.Json.dll
+D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\OpenAI.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\UglyToad.PdfPig.Core.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\UglyToad.PdfPig.DocumentLayoutAnalysis.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\UglyToad.PdfPig.Fonts.dll
@@ -145,9 +146,11 @@ D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\SixLabors.ImageSharp.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\Swashbuckle.AspNetCore.Swagger.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\System.ClientModel.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\System.Configuration.ConfigurationManager.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\System.Diagnostics.EventLog.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
+D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\System.Memory.Data.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\System.Security.Cryptography.Pkcs.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\System.Security.Cryptography.ProtectedData.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\Tesseract.dll
@@ -201,6 +204,3 @@ D:\MyDMS\DocumentManagementSystem\obj\Debug\net8.0\refint\DocumentManagementSyst
 D:\MyDMS\DocumentManagementSystem\obj\Debug\net8.0\DocumentManagementSystem.pdb
 D:\MyDMS\DocumentManagementSystem\obj\Debug\net8.0\DocumentManagementSystem.genruntimeconfig.cache
 D:\MyDMS\DocumentManagementSystem\obj\Debug\net8.0\ref\DocumentManagementSystem.dll
-D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\OpenAI.dll
-D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\System.ClientModel.dll
-D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\System.Memory.Data.dll

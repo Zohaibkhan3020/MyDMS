@@ -97,9 +97,7 @@ WHERE ObjectTypeID = @objectTypeId
                 new { objectTypeId });
         }
 
-        public async Task<List<ObjectType>>
-            GetAllAsync(
-                string connectionString)
+        public async Task<List<ObjectType>> GetAllAsync(string connectionString)
         {
             var sql = @"
 
@@ -109,21 +107,12 @@ ORDER BY ObjectTypeID DESC
 
 ";
 
-            using var connection =
-                new SqlConnection(
-                    connectionString);
-
-            var data =
-                await connection.QueryAsync<ObjectType>(
-                    sql);
-
+            using var connection = new SqlConnection(connectionString);
+            var data =await connection.QueryAsync<ObjectType>(sql);
             return data.ToList();
         }
 
-        public async Task<ObjectType>
-            GetByIdAsync(
-                string connectionString,
-                int objectTypeId)
+        public async Task<ObjectType> GetByIdAsync(string connectionString, int objectTypeId)
         {
             var sql = @"
 
@@ -133,14 +122,9 @@ WHERE ObjectTypeID = @objectTypeId
 
 ";
 
-            using var connection =
-                new SqlConnection(
-                    connectionString);
+            using var connection = new SqlConnection(connectionString);
 
-            return await connection
-                .QueryFirstOrDefaultAsync<ObjectType>(
-                    sql,
-                    new { objectTypeId });
+            return await connection.QueryFirstOrDefaultAsync<ObjectType>(sql, new { objectTypeId });
         }
     }
 }

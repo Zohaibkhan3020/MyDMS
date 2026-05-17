@@ -10,13 +10,10 @@ using DMS.Domain.Entities;
 
 namespace DMS.DAL.Repositories
 {
-    public class ObjectPropertyRepository
-        : IObjectPropertyRepository
+    public class ObjectPropertyRepository : IObjectPropertyRepository
     {
         public async Task<int>
-            InsertAsync(
-                string connectionString,
-                ObjectProperty model)
+            InsertAsync(string connectionString, ObjectProperty model)
         {
             var sql = @"
 
@@ -167,7 +164,7 @@ ORDER BY SortOrder
 
             using var connection = new SqlConnection(connectionString);
 
-            var data = await connection.QueryAsync<ObjectProperty>(sql,new { objectTypeId });
+            var data = await connection.QueryAsync<ObjectProperty>(sql,new { objectTypeId, ClassID });
 
             return data.ToList();
         }

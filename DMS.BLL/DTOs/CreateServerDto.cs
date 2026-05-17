@@ -15,5 +15,9 @@ namespace DMS.BLL.DTOs
         public string DatabaseServer { get; set; }
 
         public string StorageRootPath { get; set; }
+        public string ApiURL { get; set; }
+        public int Port { get; set; }
+        public string Protocol { get; set; }
+        public bool UseSSL { get; set; }
     }
 }

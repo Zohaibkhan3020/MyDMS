@@ -25,8 +25,13 @@ INSERT INTO SERVERS
     ServerIP,
     DatabaseServer,
     StorageRootPath,
+    ApiURL,
+    Port,
+    Protocol,
+    UseSSL,
     IsActive,
-    CreatedBy
+    CreatedBy,
+    CreatedOn
 )
 VALUES
 (
@@ -34,8 +39,13 @@ VALUES
     @ServerIP,
     @DatabaseServer,
     @StorageRootPath,
+    @ApiURL,
+    @Port,
+    @Protocol,
+    @UseSSL,
     1,
-    @CreatedBy
+    @CreatedBy,
+    GETDATE()
 )
 
 SELECT CAST(SCOPE_IDENTITY() as int)
@@ -43,7 +53,7 @@ SELECT CAST(SCOPE_IDENTITY() as int)
 
             using var connection = _connectionFactory.CreateConnection();
 
-            return await _db.ExecuteScalarAsync<int>(sql, model);
+            return await connection.ExecuteScalarAsync<int>(sql, model);
         }
 
         public async Task<int> UpdateAsync(Server model)

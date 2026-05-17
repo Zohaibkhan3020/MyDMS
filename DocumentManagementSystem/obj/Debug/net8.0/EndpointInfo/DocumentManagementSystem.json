@@ -1749,6 +1749,26 @@
       }
     },
     "/api/Workflow": {
+      "get": {
+        "tags": [
+          "Workflow"
+        ],
+        "parameters": [
+          {
+            "name": "vaultId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
       "post": {
         "tags": [
           "Workflow"
@@ -1772,6 +1792,68 @@
             }
           }
         },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Workflow/states/{workflowId}": {
+      "get": {
+        "tags": [
+          "Workflow"
+        ],
+        "parameters": [
+          {
+            "name": "workflowId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "vaultId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Workflow/transitions/{workflowId}": {
+      "get": {
+        "tags": [
+          "Workflow"
+        ],
+        "parameters": [
+          {
+            "name": "workflowId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "vaultId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK"
@@ -2151,6 +2233,21 @@
           "storageRootPath": {
             "type": "string",
             "nullable": true
+          },
+          "apiURL": {
+            "type": "string",
+            "nullable": true
+          },
+          "port": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "protocol": {
+            "type": "string",
+            "nullable": true
+          },
+          "useSSL": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -2179,6 +2276,14 @@
           },
           "isFinal": {
             "type": "boolean"
+          },
+          "positionX": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "positionY": {
+            "type": "integer",
+            "format": "int32"
           },
           "sortOrder": {
             "type": "integer",
@@ -2537,6 +2642,21 @@
           "storageRootPath": {
             "type": "string",
             "nullable": true
+          },
+          "apiURL": {
+            "type": "string",
+            "nullable": true
+          },
+          "port": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "protocol": {
+            "type": "string",
+            "nullable": true
+          },
+          "useSSL": {
+            "type": "boolean"
           },
           "isActive": {
             "type": "boolean"

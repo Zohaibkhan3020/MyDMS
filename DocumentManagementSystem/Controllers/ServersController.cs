@@ -31,6 +31,22 @@ namespace DocumentManagementSystem.Controllers
             int userId = 1;
             int roleId = 1;
 
+            var model = new Server
+            {
+                ServerName = dto.ServerName,
+                ServerIP = dto.ServerIP,
+                DatabaseServer = dto.DatabaseServer,
+                StorageRootPath = dto.StorageRootPath,
+
+                ApiURL = dto.ApiURL,
+                Port = dto.Port,
+                Protocol = dto.Protocol,
+                UseSSL = dto.UseSSL,
+
+                CreatedBy = userId,
+                IsActive = true
+            };
+
             var result = await _service.CreateAsync(dto, userId, roleId);
 
             return Ok(result);

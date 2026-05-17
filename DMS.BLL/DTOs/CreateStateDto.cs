@@ -20,6 +20,9 @@ namespace DMS.BLL.DTOs
 
         public bool IsFinal { get; set; }
 
+        public int PositionX {get; set; }
+        public int PositionY {get; set; } = 0;
+
         public int SortOrder { get; set; }
     }
 }

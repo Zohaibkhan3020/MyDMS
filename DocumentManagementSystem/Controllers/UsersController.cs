@@ -12,8 +12,7 @@ namespace DocumentManagementSystem.Controllers
     {
         private readonly UserService _service;
 
-        public UsersController(
-            UserService service)
+        public UsersController(UserService service)
         {
             _service = service;
         }
@@ -21,16 +20,13 @@ namespace DocumentManagementSystem.Controllers
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
-            return Ok(
-                await _service.GetAllAsync());
+            return Ok(await _service.GetAllAsync());
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(
-            CreateUserDto dto)
+        public async Task<IActionResult> Create(CreateUserDto dto)
         {
-            return Ok(
-                await _service.CreateAsync(dto));
+            return Ok(await _service.CreateAsync(dto));
         }
     }
 }

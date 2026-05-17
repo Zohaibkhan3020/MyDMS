@@ -12,78 +12,46 @@ namespace DMS.BLL.Services
     public class ObjectClassService
         : IObjectClassService
     {
-        private readonly IVaultRepository
-            _vaultRepository;
+        private readonly IVaultRepository  _vaultRepository;
 
-        private readonly IObjectClassRepository
-            _repository;
+        private readonly IObjectClassRepository  _repository;
 
-        private readonly IConfiguration
-            _configuration;
+        private readonly IConfiguration _configuration;
 
-        public ObjectClassService(
-            IVaultRepository vaultRepository,
-
-            IObjectClassRepository repository,
-
+        public ObjectClassService(IVaultRepository vaultRepository,IObjectClassRepository repository,
             IConfiguration configuration)
         {
-            _vaultRepository =
-                vaultRepository;
-
-            _repository =
-                repository;
-
-            _configuration =
-                configuration;
+            _vaultRepository =   vaultRepository;
+            _repository =  repository;
+            _configuration = configuration;
         }
 
-        private async Task<string>
-            BuildVaultConnection(
-                int vaultId)
+        private async Task<string> BuildVaultConnection(int vaultId)
         {
-            var vault =
-                await _vaultRepository
-                    .GetByIdAsync(vaultId);
+            var vault = await _vaultRepository.GetByIdAsync(vaultId);
 
-            var masterConnection =
-                _configuration
-                    .GetConnectionString(
-                        "MasterConnection");
+            var masterConnection = _configuration.GetConnectionString("MasterConnection");
 
-            var builder =
-                new SqlConnectionStringBuilder(
-                    masterConnection);
+            var builder = new SqlConnectionStringBuilder( masterConnection);
 
-            builder.InitialCatalog =
-                vault.DatabaseName;
+            builder.InitialCatalog = vault.DatabaseName;
 
             return builder.ConnectionString;
         }
 
-        public async Task<int>
-            CreateAsync(
-                CreateObjectClassDto dto,
-                int userId)
+        public async Task<int> CreateAsync(CreateObjectClassDto dto,int userId)
         {
-            var connectionString =
-                await BuildVaultConnection(
-                    dto.VaultID);
+            var connectionString = await BuildVaultConnection(dto.VaultID);
 
-            var entity =
-                new ObjectClass
+            var entity =      new ObjectClass
                 {
-                    ObjectTypeID =
-                        dto.ObjectTypeID,
+                    ObjectTypeID = dto.ObjectTypeID,
 
-                    ClassName =
-                        dto.ClassName,
+                    ClassName = dto.ClassName,
 
-                    Description =
-                        dto.Description,
+                    Description = dto.Description,
 
-                    IconName =
-                        dto.IconName,
+                    IconName = dto.IconName,
 
                     ColorCode =
                         dto.ColorCode,
@@ -99,8 +67,7 @@ namespace DMS.BLL.Services
                     entity);
         }
 
-        public async Task UpdateAsync(
-            UpdateObjectClassDto dto)
+        public async Task UpdateAsync(UpdateObjectClassDto dto)
         {
             var connectionString =
                 await BuildVaultConnection(
@@ -163,34 +130,18 @@ namespace DMS.BLL.Services
                     connectionString);
         }
 
-        public async Task<List<ObjectClass>>
-            GetByObjectTypeAsync(
-                int vaultId,
-                int objectTypeId)
+        public async Task<List<ObjectClass>>GetByObjectTypeAsync(int vaultId,int objectTypeId)
         {
-            var connectionString =
-                await BuildVaultConnection(
-                    vaultId);
+            var connectionString = await BuildVaultConnection(vaultId);
 
-            return await _repository
-                .GetByObjectTypeAsync(
-                    connectionString,
-                    objectTypeId);
+            return await _repository.GetByObjectTypeAsync(connectionString,objectTypeId);
         }
 
-        public async Task<ObjectClass>
-            GetByIdAsync(
-                int vaultId,
-                int classId)
+        public async Task<ObjectClass>GetByIdAsync(int vaultId,int classId)
         {
-            var connectionString =
-                await BuildVaultConnection(
-                    vaultId);
+            var connectionString = await BuildVaultConnection(vaultId);
 
-            return await _repository
-                .GetByIdAsync(
-                    connectionString,
-                    classId);
+            return await _repository.GetByIdAsync(connectionString, classId);
         }
     }
 }

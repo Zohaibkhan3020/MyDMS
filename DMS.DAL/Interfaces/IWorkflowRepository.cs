@@ -9,39 +9,24 @@ namespace DMS.DAL.Interfaces
 {
     public interface IWorkflowRepository
     {
-        Task<int> CreateWorkflowAsync(
-            string connectionString,
-            Workflow workflow);
 
-        Task<int> CreateStateAsync(
-            string connectionString,
-            WorkflowState state);
+        Task<List<Workflow>> GetAllAsync(string connectionString);
+        Task<List<WorkflowState>> GetStatesAsync(string connectionString, int workflowId);
+        Task<List<WorkflowTransition>> GetTransitionsAsync(string connectionString, int workflowId);
+        Task<int> CreateWorkflowAsync(string connectionString, Workflow workflow);
 
-        Task<int> CreateTransitionAsync(
-            string connectionString,
-            WorkflowTransition transition);
+        Task CreateStateAsync(string connectionString,WorkflowState state);
 
-        Task<WorkflowTransition>
-            GetTransitionAsync(
-                string connectionString,
-                int transitionId);
+        Task<int> CreateTransitionAsync(string connectionString,WorkflowTransition transition);
 
-        Task<DocumentWorkflow>
-            GetDocumentWorkflowAsync(
-                string connectionString,
-                int documentId);
+        Task<WorkflowTransition>GetTransitionAsync(string connectionString,int transitionId);
 
-        Task StartWorkflowAsync(
-            string connectionString,
-            DocumentWorkflow model);
+        Task<DocumentWorkflow>GetDocumentWorkflowAsync(string connectionString, int documentId);
 
-        Task MoveNextStateAsync(
-            string connectionString,
-            int documentWorkflowId,
-            int nextStateId);
+        Task StartWorkflowAsync(string connectionString,DocumentWorkflow model);
 
-        Task AddHistoryAsync(
-            string connectionString,
-            WorkflowHistory history);
+        Task MoveNextStateAsync(string connectionString,int documentWorkflowId,int nextStateId);
+
+        Task AddHistoryAsync(string connectionString,WorkflowHistory history);
     }
 }

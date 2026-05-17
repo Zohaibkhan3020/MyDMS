@@ -1057,6 +1057,22 @@
   },
   {
     "ContainingType": "DocumentManagementSystem.Controllers.WorkflowController",
+    "Method": "GetAll",
+    "RelativePath": "api/Workflow",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "vaultId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "DocumentManagementSystem.Controllers.WorkflowController",
     "Method": "CreateWorkflow",
     "RelativePath": "api/Workflow",
     "HttpMethod": "POST",
@@ -1121,6 +1137,27 @@
   },
   {
     "ContainingType": "DocumentManagementSystem.Controllers.WorkflowController",
+    "Method": "GetStates",
+    "RelativePath": "api/Workflow/states/{workflowId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "workflowId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "vaultId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "DocumentManagementSystem.Controllers.WorkflowController",
     "Method": "CreateTransition",
     "RelativePath": "api/Workflow/transitions",
     "HttpMethod": "POST",
@@ -1131,6 +1168,27 @@
         "Name": "dto",
         "Type": "DMS.BLL.DTOs.CreateTransitionDto",
         "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "DocumentManagementSystem.Controllers.WorkflowController",
+    "Method": "GetTransitions",
+    "RelativePath": "api/Workflow/transitions/{workflowId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "workflowId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "vaultId",
+        "Type": "System.Int32",
+        "IsRequired": false
       }
     ],
     "ReturnTypes": []

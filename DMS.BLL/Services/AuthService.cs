@@ -51,28 +51,28 @@ namespace DMS.BLL.Services
             await _sessionRepository.DeactivateSessions(user.UserID);
 
             var ip = _httpContextAccessor.HttpContext?.Connection?.RemoteIpAddress?.ToString();
-            var geo = await GetGeoLocationAsync(ip);
+            //var geo = await GetGeoLocationAsync(ip);
 
             var userAgent = _httpContextAccessor.HttpContext?.Request?.Headers["User-Agent"].ToString();
 
             var browser =  GetBrowser(userAgent);
 
-            await _sessionRepository.InsertAsync(
-                    new UserSession
-                    {
-                        UserID = user.UserID,
+            await _sessionRepository.InsertAsync(new UserSession
+            {
+                UserID = user.UserID,
 
-                        JwtToken = token,
+                JwtToken = token,
 
-                        IPAddress = ip,
-                        City = geo.City,
+                IPAddress = ip,
+                //City = geo.City,
 
-                        BrowserInfo = browser,
+                BrowserInfo = browser,
 
-                        ExpiryTime = DateTime.Now.AddHours(1),
+                ExpiryTime = DateTime.Now.AddHours(1),
 
-                        IsActive = true
-                    });
+                IsActive = true
+
+            });
 
             return new LoginResponseDto
             {
@@ -84,9 +84,7 @@ namespace DMS.BLL.Services
 
                 Token = token,
 
-                Expiry =
-                    DateTime.Now
-                        .AddHours(8)
+                Expiry = DateTime.Now.AddHours(8)
             };
         }
         public async Task<GeoLocationDto> GetGeoLocationAsync(string ip)

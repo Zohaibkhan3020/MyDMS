@@ -13,19 +13,15 @@ namespace DocumentManagementSystem.Controllers
         private readonly AuthService
             _service;
 
-        public AuthController(
-            AuthService service)
+        public AuthController(AuthService service)
         {
             _service = service;
         }
 
         [HttpPost("login")]
-        public async Task<IActionResult>
-            Login(LoginDto dto)
+        public async Task<IActionResult> Login(LoginDto dto)
         {
-            return Ok(
-                await _service
-                    .LoginAsync(dto));
+            return Ok(await _service.LoginAsync(dto));
         }
     }
 }

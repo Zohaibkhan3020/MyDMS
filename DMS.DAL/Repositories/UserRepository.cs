@@ -21,27 +21,24 @@ namespace DMS.DAL.Repositories
         public async Task<int> InsertAsync(User model)
         {
             var sql = @"
+                INSERT INTO USERS
+                (
+                    FullName,
+                    Username,
+                    Email,
+                    PasswordHash,
+                    IsActive
+                )
+                VALUES
+                (
+                    @FullName,
+                    @Username,
+                    @Email,
+                    @PasswordHash,
+                    1
+                )
 
-INSERT INTO USERS
-(
-    FullName,
-    Username,
-    Email,
-    PasswordHash,
-    IsActive
-)
-VALUES
-(
-    @FullName,
-    @Username,
-    @Email,
-    @PasswordHash,
-    1
-)
-
-SELECT CAST(SCOPE_IDENTITY() AS INT)
-
-";
+                SELECT CAST(SCOPE_IDENTITY() AS INT)";
 
             //using var connection = _connectionFactory.CreateConnection();
 
@@ -68,13 +65,15 @@ SELECT CAST(SCOPE_IDENTITY() AS INT)
         public async Task<User> ValidateUserAsync(string username)
         {
             var sql = @"
-
                         SELECT *
                         FROM USERS
                         WHERE Username = @username
                         AND IsActive = 1
-
-                        ";
+                        AND
+                        (
+                            IsLocked = 0
+                            OR LockoutEndTime < GETDATE()
+                        )";
 
             using var connection = _connectionFactory.CreateConnection();
             return await connection.QueryFirstOrDefaultAsync<User>(sql, new { username });
@@ -82,19 +81,16 @@ SELECT CAST(SCOPE_IDENTITY() AS INT)
         public async Task UpdateLoginSuccess(int userId)
         {
             var sql = @"
+                UPDATE USERS
+                SET
 
-UPDATE USERS
-SET
+                    LastLogin = GETDATE(),
 
-    LastLogin = GETDATE(),
-
-    FailedLoginAttempts = 0,
+                    FailedLoginAttempts = 0,
     
-    IsLocked = 0
+                    IsLocked = 0
 
-WHERE UserID = @userId
-
-";
+                WHERE UserID = @userId";
 
             using var connection = _connectionFactory.CreateConnection();
 

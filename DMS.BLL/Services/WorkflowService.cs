@@ -21,10 +21,7 @@ namespace DMS.BLL.Services
         private readonly IWorkflowRepository
             _repository;
 
-        public WorkflowService(
-            IConfiguration configuration,
-
-            IVaultRepository vaultRepository,
+        public WorkflowService(IConfiguration configuration,IVaultRepository vaultRepository,
 
             IWorkflowRepository repository)
         {
@@ -38,33 +35,20 @@ namespace DMS.BLL.Services
                 repository;
         }
 
-        private async Task<string>
-            BuildVaultConnection(
-                int vaultId)
+        private async Task<string> BuildVaultConnection(int vaultId)
         {
-            var vault =
-                await _vaultRepository
-                    .GetByIdAsync(
-                        vaultId);
+            var vault = await _vaultRepository.GetByIdAsync(vaultId);
 
-            var masterConnection =
-                _configuration
-                    .GetConnectionString(
-                        "MasterConnection");
+            var masterConnection =  _configuration.GetConnectionString("MasterConnection");
 
-            var builder =
-                new SqlConnectionStringBuilder(
-                    masterConnection);
+            var builder =new SqlConnectionStringBuilder(masterConnection);
 
-            builder.InitialCatalog =
-                vault.DatabaseName;
+            builder.InitialCatalog = vault.DatabaseName;
 
             return builder.ConnectionString;
         }
 
-        public async Task<int>
-            CreateWorkflowAsync(
-                CreateWorkflowDto dto)
+        public async Task<int> CreateWorkflowAsync(CreateWorkflowDto dto)
         {
             var connectionString =
                 await BuildVaultConnection(
@@ -86,37 +70,22 @@ namespace DMS.BLL.Services
                     });
         }
 
-        public async Task<int>
-            CreateStateAsync(
-                CreateStateDto dto)
+        public async Task CreateStateAsync(CreateStateDto dto)
         {
-            var connectionString =
-                await BuildVaultConnection(
-                    dto.VaultID);
+            var connectionString = await BuildVaultConnection(dto.VaultID);
 
-            return await _repository
-                .CreateStateAsync(
-                    connectionString,
-
+             await _repository.CreateStateAsync(connectionString,
                     new WorkflowState
                     {
-                        WorkflowID =
-                            dto.WorkflowID,
-
-                        StateName =
-                            dto.StateName,
-
-                        StateColor =
-                            dto.StateColor,
-
-                        IsInitial =
-                            dto.IsInitial,
-
-                        IsFinal =
-                            dto.IsFinal,
-
-                        SortOrder =
-                            dto.SortOrder
+                        VaultID =    dto.VaultID,
+                        WorkflowID = dto.WorkflowID,
+                        StateName =  dto.StateName,
+                        StateColor = dto.StateColor,
+                        IsInitial =  dto.IsInitial,
+                        IsFinal =    dto.IsFinal,
+                        PositionX =  dto.PositionX,
+                        PositionY =  dto.PositionY,
+                        SortOrder =  dto.SortOrder
                     });
         }
 
@@ -124,44 +93,28 @@ namespace DMS.BLL.Services
             CreateTransitionAsync(
                 CreateTransitionDto dto)
         {
-            var connectionString =
-                await BuildVaultConnection(
-                    dto.VaultID);
+            var connectionString = await BuildVaultConnection(dto.VaultID);
 
-            return await _repository
-                .CreateTransitionAsync(
-                    connectionString,
+            return await _repository.CreateTransitionAsync(connectionString,
 
-                    new WorkflowTransition
-                    {
-                        WorkflowID =
-                            dto.WorkflowID,
+            new WorkflowTransition
+            {
+                WorkflowID = dto.WorkflowID,
 
-                        FromStateID =
-                            dto.FromStateID,
+                FromStateID = dto.FromStateID,
 
-                        ToStateID =
-                            dto.ToStateID,
+                ToStateID = dto.ToStateID,
 
-                        ActionName =
-                            dto.ActionName,
+                ActionName = dto.ActionName,
 
-                        AllowedRoleID =
-                            dto.AllowedRoleID
-                    });
+                AllowedRoleID =  dto.AllowedRoleID
+            });
         }
-
-        public async Task StartWorkflowAsync(
-            StartWorkflowDto dto,
-            int userId)
+        public async Task StartWorkflowAsync(StartWorkflowDto dto,int userId)
         {
-            var connectionString =
-                await BuildVaultConnection(
-                    dto.VaultID);
+            var connectionString = await BuildVaultConnection(dto.VaultID);
 
-            await _repository
-                .StartWorkflowAsync(
-                    connectionString,
+            await _repository.StartWorkflowAsync(connectionString,
 
                     new DocumentWorkflow
                     {
@@ -181,64 +134,57 @@ namespace DMS.BLL.Services
                     });
         }
 
-        public async Task MoveNextAsync(
-            WorkflowActionDto dto,
-            int userId)
+        public async Task MoveNextAsync(WorkflowActionDto dto,int userId)
         {
-            var connectionString =
-                await BuildVaultConnection(
-                    dto.VaultID);
+            var connectionString = await BuildVaultConnection( dto.VaultID);
 
             var transition =
-                await _repository
-                    .GetTransitionAsync(
-                        connectionString,
-                        dto.TransitionID);
+                await _repository.GetTransitionAsync(connectionString,dto.TransitionID);
 
             if (transition == null)
             {
-                throw new Exception(
-                    "Transition not found");
+                throw new Exception("Transition not found");
             }
 
-            var documentWorkflow =
-                await _repository
-                    .GetDocumentWorkflowAsync(
-                        connectionString,
-                        dto.DocumentID);
+            var documentWorkflow =  await _repository.GetDocumentWorkflowAsync(connectionString,dto.DocumentID);
 
-            await _repository
-                .MoveNextStateAsync(
-                    connectionString,
+            await _repository.MoveNextStateAsync(connectionString,documentWorkflow.DocumentWorkflowID, transition.ToStateID);
 
-                    documentWorkflow.DocumentWorkflowID,
+            await _repository.AddHistoryAsync(connectionString,
+                new WorkflowHistory
+                {
+                    DocumentID = dto.DocumentID,
 
-                    transition.ToStateID);
+                    FromStateID = transition.FromStateID,
 
-            await _repository
-                .AddHistoryAsync(
-                    connectionString,
+                    ToStateID = transition.ToStateID,
 
-                    new WorkflowHistory
-                    {
-                        DocumentID =
-                            dto.DocumentID,
+                    ActionName = transition.ActionName,
 
-                        FromStateID =
-                            transition.FromStateID,
+                    ActionBy = userId,
 
-                        ToStateID =
-                            transition.ToStateID,
+                    Comments = dto.Comments
+                });
+        }
 
-                        ActionName =
-                            transition.ActionName,
+       public async  Task<List<Workflow>> GetAllAsync(int vaultId)
+        {
+            var connectionString = await BuildVaultConnection(vaultId);
 
-                        ActionBy =
-                            userId,
+            return await _repository.GetAllAsync(connectionString);
+        }
 
-                        Comments =
-                            dto.Comments
-                    });
+        public async Task<List<WorkflowState>> GetStatesAsync(int workflowId, int vaultId)
+        {
+            var connection =  await BuildVaultConnection(vaultId);
+
+            return await _repository.GetStatesAsync(connection,workflowId);
+        }
+
+        public async Task<List<WorkflowTransition>> GetTransitionsAsync(int workflowId, int vaultId)
+        {
+            var connection = await BuildVaultConnection(vaultId);
+            return await _repository.GetTransitionsAsync(connection, workflowId);
         }
     }
 }

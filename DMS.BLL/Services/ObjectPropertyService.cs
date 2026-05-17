@@ -160,19 +160,11 @@ namespace DMS.BLL.Services
             return await _repository.GetByObjectTypeAsync(connectionString,objectTypeId, ClassID);
         }
 
-        public async Task<ObjectProperty>
-            GetByIdAsync(
-                int vaultId,
-                int propertyId)
+        public async Task<ObjectProperty> GetByIdAsync(int vaultId,int propertyId)
         {
-            var connectionString =
-                await BuildVaultConnection(
-                    vaultId);
+            var connectionString = await BuildVaultConnection(vaultId);
 
-            return await _repository
-                .GetByIdAsync(
-                    connectionString,
-                    propertyId);
+            return await _repository.GetByIdAsync(connectionString,propertyId);
         }
     }
 }

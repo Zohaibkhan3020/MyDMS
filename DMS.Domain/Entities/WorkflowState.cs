@@ -8,7 +8,7 @@ namespace DMS.Domain.Entities
 {
     public class WorkflowState
     {
-        public int StateID { get; set; }
+        public int VaultID { get; set; }
 
         public int WorkflowID { get; set; }
 
@@ -19,6 +19,9 @@ namespace DMS.Domain.Entities
         public bool IsInitial { get; set; }
 
         public bool IsFinal { get; set; }
+
+        public int PositionX { get; set; }
+        public int PositionY { get; set; } = 0;
 
         public int SortOrder { get; set; }
     }
