@@ -13,7 +13,7 @@ namespace DMS.BLL.Interfaces
         Task<int>CreateWorkflowAsync(CreateWorkflowDto dto);
         Task<List<Workflow>>GetAllAsync(int vaultId);
 
-        Task CreateStateAsync(CreateStateDto dto);
+        Task<WorkflowState> CreateStateAsync(CreateStateDto dto);
 
         Task<int>CreateTransitionAsync(CreateTransitionDto dto);
 

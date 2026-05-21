@@ -70,23 +70,28 @@ namespace DMS.BLL.Services
                     });
         }
 
-        public async Task CreateStateAsync(CreateStateDto dto)
+        public async Task<WorkflowState> CreateStateAsync(CreateStateDto dto)
         {
             var connectionString = await BuildVaultConnection(dto.VaultID);
 
-             await _repository.CreateStateAsync(connectionString,
-                    new WorkflowState
-                    {
-                        VaultID =    dto.VaultID,
-                        WorkflowID = dto.WorkflowID,
-                        StateName =  dto.StateName,
-                        StateColor = dto.StateColor,
-                        IsInitial =  dto.IsInitial,
-                        IsFinal =    dto.IsFinal,
-                        PositionX =  dto.PositionX,
-                        PositionY =  dto.PositionY,
-                        SortOrder =  dto.SortOrder
-                    });
+            var state = new WorkflowState
+            {
+                VaultID = dto.VaultID,
+                WorkflowID = dto.WorkflowID,
+                StateName = dto.StateName,
+                StateColor = dto.StateColor,
+                IsInitial = dto.IsInitial,
+                IsFinal = dto.IsFinal,
+                PositionX = dto.PositionX,
+                PositionY = dto.PositionY,
+                SortOrder = dto.SortOrder
+            };
+
+            var id = await _repository.CreateStateAsync(connectionString, state);
+
+            state.StateID = id; // 👈 important
+
+            return state;
         }
 
         public async Task<int>

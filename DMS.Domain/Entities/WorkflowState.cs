@@ -11,6 +11,7 @@ namespace DMS.Domain.Entities
         public int VaultID { get; set; }
 
         public int WorkflowID { get; set; }
+        public int StateID { get; set; }
 
         public string StateName { get; set; }
 

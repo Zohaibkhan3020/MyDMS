@@ -42,26 +42,22 @@ SELECT CAST(SCOPE_IDENTITY() AS INT)
             var data = await connection.QueryAsync<Workflow>(sql);
 
             return data.ToList();
-        } 
+        }
 
-        public async Task CreateStateAsync(string connectionString,WorkflowState state)
+        public async Task<int> CreateStateAsync(string connectionString, WorkflowState state)
         {
-            var sql = @"
-                    INSERT INTO WORKFLOW_STATES
-                    (
-                        WorkflowID,StateName,StateColor,IsInitial, IsFinal,PositionX,PositionY,SortOrder)
-                    VALUES
-                    (
-                        @WorkflowID,@StateName, @StateColor,@IsInitial, @IsFinal,@PositionX,@PositionY, @SortOrder
-                    )
+            using var conn = new SqlConnection(connectionString);
 
-                    SELECT CAST(SCOPE_IDENTITY() AS INT)
+            var query = @"
+        INSERT INTO WORKFLOW_STATES
+        ( WorkflowID, StateName, StateColor, IsInitial, IsFinal, PositionX, PositionY, SortOrder)
+        VALUES
+        (@WorkflowID, @StateName, @StateColor, @IsInitial, @IsFinal, @PositionX, @PositionY, @SortOrder);
 
-                    ";
+        SELECT CAST(SCOPE_IDENTITY() AS INT);
+    ";
 
-            using var connection = new SqlConnection(connectionString);
-
-             await connection.ExecuteScalarAsync<int>(sql,state);
+            return await conn.ExecuteScalarAsync<int>(query, state);
         }
 
         public async Task<int> CreateTransitionAsync(string connectionString, WorkflowTransition transition)

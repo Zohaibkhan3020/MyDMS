@@ -43,16 +43,16 @@ namespace DocumentManagementSystem.Controllers
         }
 
         [HttpPost("states")]
-        public async Task<IActionResult>CreateState(CreateStateDto dto)
+        public async Task<IActionResult> CreateState(CreateStateDto dto)
         {
-             await _service.CreateStateAsync(dto);
-
-            return Ok();
+            var result = await _service.CreateStateAsync(dto);
+            return Ok(result);
         }
 
         [HttpPost("transitions")]
         public async Task<IActionResult> CreateTransition(CreateTransitionDto dto)
         {
+            dto.VaultID = 4;
             return Ok(await _service.CreateTransitionAsync(dto));
         }
 

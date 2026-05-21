@@ -15,7 +15,7 @@ namespace DMS.DAL.Interfaces
         Task<List<WorkflowTransition>> GetTransitionsAsync(string connectionString, int workflowId);
         Task<int> CreateWorkflowAsync(string connectionString, Workflow workflow);
 
-        Task CreateStateAsync(string connectionString,WorkflowState state);
+        Task<int> CreateStateAsync(string connectionString, WorkflowState state);
 
         Task<int> CreateTransitionAsync(string connectionString,WorkflowTransition transition);
 
