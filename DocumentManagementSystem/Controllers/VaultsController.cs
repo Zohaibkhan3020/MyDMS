@@ -27,13 +27,25 @@ namespace DocumentManagementSystem.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(CreateVaultDto dto)
         {
-            int userId = 1;
+            try
+            {
+                int userId = 1;
+                int roleId = 1;
 
-            int roleId = 1;
+                var result = await _service.CreateAsync(
+                    dto,
+                    userId,
+                    roleId);
 
-            var result = await _service.CreateAsync(dto,userId,roleId);
-
-            return Ok(result);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new
+                {
+                    message = ex.Message
+                });
+            }
         }
     }
 

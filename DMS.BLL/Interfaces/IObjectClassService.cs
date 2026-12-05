@@ -10,29 +10,17 @@ namespace DMS.BLL.Interfaces
 {
     public interface IObjectClassService
     {
-        Task<int> CreateAsync(
-            CreateObjectClassDto dto,
-            int userId);
+        Task<int> CreateAsync(CreateObjectClassDto dto,int userId);
+        Task<int> SaveAsync(SaveClassProperty dto);
 
-        Task UpdateAsync(
-            UpdateObjectClassDto dto);
+        Task UpdateAsync(UpdateObjectClassDto dto);
 
-        Task DeleteAsync(
-            int vaultId,
-            int classId);
+        Task DeleteAsync(int vaultId,int classId);
 
-        Task<List<ObjectClass>>
-            GetAllAsync(
-                int vaultId);
+        Task<List<ObjectClass>>GetAllAsync(int vaultId);
 
-        Task<List<ObjectClass>>
-            GetByObjectTypeAsync(
-                int vaultId,
-                int objectTypeId);
+        Task<List<ObjectClass>>GetByObjectTypeAsync(int vaultId,int objectTypeId);
 
-        Task<ObjectClass>
-            GetByIdAsync(
-                int vaultId,
-                int classId);
+        Task<ObjectClass> GetByIdAsync(int vaultId,int classId);
     }
 }

@@ -46,15 +46,22 @@ namespace DMS.BLL.Services
 
             if (!hasPermission)
                 throw new Exception("Permission denied");
+            var existingVault = await _repository.GetByNameAsync(dto.ServerID,dto.VaultName);
 
+            if (existingVault != null)
+            {
+                throw new Exception(
+                    $"Vault '{dto.VaultName}' already exists on this server.");
+            }
             var server = await _serverRepository.GetByIdAsync(dto.ServerID);
 
             if (server == null)
                 throw new Exception("Server not found");
 
-            await _databaseCreator.CreateDatabaseAsync(dto.DatabaseName);
+            //await _databaseCreator.CreateDatabaseAsync(dto.DatabaseName);
 
-            await _schemaService.RunSchemaAsync(dto.DatabaseName);
+            //await _schemaService.RunSchemaAsync(dto.DatabaseName);
+            await _databaseCreator.CloneDatabaseAsync("DMSVaultTemplate",dto.DatabaseName);
 
             var folderPath =  _folderService.CreateVaultFolders(server.StorageRootPath,dto.VaultName);
 

@@ -60,5 +60,26 @@ SELECT CAST(SCOPE_IDENTITY() AS INT)
 
             return await connection.QueryFirstOrDefaultAsync<Vault>(sql,new { vaultId });
         }
+        public async Task<Vault?> GetByNameAsync(
+    int serverId,
+    string vaultName)
+        {
+            const string sql = @"
+        SELECT TOP 1 *
+        FROM [MasterDB].[dbo].[VAULTS]
+        WHERE ServerID = @ServerID
+          AND VaultName = @VaultName;
+    ";
+
+            using var connection = _connectionFactory.CreateConnection();
+
+            return await connection.QueryFirstOrDefaultAsync<Vault>(
+                sql,
+                new
+                {
+                    ServerID = serverId,
+                    VaultName = vaultName
+                });
+        }
     }
 }

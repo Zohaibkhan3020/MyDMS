@@ -9,8 +9,7 @@ using Microsoft.Extensions.Configuration;
 namespace DMS.BLL.Services
 {
 
-    public class ObjectClassService
-        : IObjectClassService
+    public class ObjectClassService : IObjectClassService
     {
         private readonly IVaultRepository  _vaultRepository;
 
@@ -61,11 +60,58 @@ namespace DMS.BLL.Services
                     CreatedBy = userId
                 };
 
-            return await _repository
-                .InsertAsync(
-                    connectionString,
-                    entity);
+            return await _repository.InsertAsync(connectionString,entity);
         }
+        public async Task<int> SaveAsync(SaveClassProperty dto)
+        {
+            var vault = await _vaultRepository.GetByIdAsync(dto.VaultID);
+
+            if (vault == null)
+                throw new Exception(
+                    "Vault not found.");
+
+            // ==============================
+            // Connection String
+            // ==============================
+
+            var masterConnection =
+                _configuration.GetConnectionString(
+                    "MasterConnection");
+
+            var builder =
+                new SqlConnectionStringBuilder(
+                    masterConnection);
+
+            builder.InitialCatalog =
+                vault.DatabaseName;
+
+            using var connection =
+                new SqlConnection(
+                    builder.ConnectionString);
+
+
+            if (dto == null)
+                throw new Exception(
+                    "Request data is required.");
+
+            if (dto.VaultID <= 0)
+                throw new Exception(
+                    "VaultID is required.");
+
+            if (dto.ObjectTypeID <= 0)
+                throw new Exception(
+                    "ObjectTypeID is required.");
+
+            if (string.IsNullOrWhiteSpace(dto.ClassName))
+                throw new Exception(
+                    "Class name is required.");
+
+            //if (dto.Properties == null)
+            //    dto.Properties = new List<ClassPropertyDto>();
+
+            return await _repository.SaveAsync(connection,dto);
+        }
+
 
         public async Task UpdateAsync(UpdateObjectClassDto dto)
         {

@@ -12,5 +12,6 @@ namespace DMS.DAL.Interfaces
         Task<int> InsertAsync(Vault model);
         Task<IEnumerable<Vault>> GetAllAsync(int ServerID);
         Task<Vault> GetByIdAsync(int vaultId);
+        Task<Vault?> GetByNameAsync(int serverId,string vaultName);
     }
 }

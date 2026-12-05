@@ -16,7 +16,7 @@ namespace DocumentManagementSystem.Controllers
             _service = service;
         }
 
-        [HttpPost]
+        [HttpPost("create")]
         public async Task<IActionResult> Create(CreateObjectPropertyDto dto)
         {
             return Ok(await _service.CreateAsync(dto));

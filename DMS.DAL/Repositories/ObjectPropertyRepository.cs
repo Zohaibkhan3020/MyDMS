@@ -154,19 +154,46 @@ ORDER BY SortOrder
         public async Task<List<ObjectProperty>> GetByObjectTypeAsync(string connectionString,int objectTypeId, int ClassID)
         {
             var sql = @"
-                    SELECT *
-                    FROM OBJECT_PROPERTIES
-                    WHERE ObjectTypeID = @objectTypeId AND ClassID = @ClassID
+    IF EXISTS
+    (
+        SELECT 1
+        FROM dbo.Class_Property
+        WHERE ClassID = @ClassID
+    )
+    BEGIN
 
-                    ORDER BY SortOrder
+        SELECT OP.*
+        FROM OBJECT_PROPERTIES OP
+        INNER JOIN dbo.Class_Property CP
+            ON CP.PropertyID = OP.PropertyID
+        WHERE CP.ClassID = @ClassID
+        ORDER BY CP.SortOrder;
 
-                    ";
+    END
+    ELSE
+    BEGIN
 
-            using var connection = new SqlConnection(connectionString);
+        SELECT OP.*
+        FROM OBJECT_PROPERTIES OP
+        WHERE OP.ObjectTypeID = @ObjectTypeID
+        ORDER BY OP.PropertyID;
 
-            var data = await connection.QueryAsync<ObjectProperty>(sql,new { objectTypeId, ClassID });
+    END
+";
 
-            return data.ToList();
+            using var connection =
+                new SqlConnection(connectionString);
+
+            var data =
+                await connection.QueryAsync<ObjectProperty>(
+                    sql,
+                    new
+                    {
+                        ObjectTypeID = objectTypeId,
+                        ClassID = ClassID
+                    });
+
+            return data.ToList(); 
         }
 
         public async Task<ObjectProperty>GetByIdAsync(string connectionString, int propertyId)

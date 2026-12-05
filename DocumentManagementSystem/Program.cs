@@ -24,6 +24,8 @@ builder.Services.AddScoped<IUserSessionRepository, UserSessionRepository>();
 builder.Services.AddScoped<IServerService, ServerService>();
 builder.Services.AddScoped<IVaultRepository, VaultRepository>();
 builder.Services.AddScoped<IVaultService, VaultService>();
+
+builder.Services.AddScoped<IObjectClassService, ObjectClassService>();
 builder.Services.AddScoped<IObjectTypeRepository,ObjectTypeRepository>();
 builder.Services.AddScoped<IObjectClassRepository, ObjectClassRepository>();
 builder.Services.AddScoped<IObjectTypeService,ObjectTypeService>();
@@ -62,21 +64,13 @@ builder.Services.AddScoped<IJobProcessorService,JobProcessorService>();
 builder.Services.AddHostedService<QueueBackgroundService>();
 builder.Services.AddScoped<IDigitalSignatureRepository,DigitalSignatureRepository>();
 builder.Services.AddScoped<IDigitalSignatureService,DigitalSignatureService>();
-builder.Services
-    .AddScoped<
-        IAIChatRepository,
-        AIChatRepository>();
-
-builder.Services
-    .AddScoped<
-        IAIChatService,
-        AIChatService>();
+builder.Services.AddScoped<IAIChatRepository,AIChatRepository>();
+builder.Services.AddScoped<IAIChatService,AIChatService>();
 builder.Services.AddScoped<IDbConnection>(sp =>
     new SqlConnection(builder.Configuration.GetConnectionString("DefaultConnection"))
 );
 
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddScoped<IObjectClassService,ObjectClassService>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<SqlConnectionFactory>();
 builder.Services.AddScoped<DatabaseCreatorService>();

@@ -27,7 +27,23 @@ namespace DocumentManagementSystem.Controllers
 
             return Ok(await _service.CreateAsync(dto,userId));
         }
+        [HttpPost("save")]
+        public async Task<IActionResult> Save(SaveClassProperty dto)
+        {
+            try
+            {
+                var result = await _service.SaveAsync(dto);
 
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new
+                {
+                    message = ex.Message
+                });
+            }
+        }
         [HttpPut]
         public async Task<IActionResult>Update(UpdateObjectClassDto dto)
         {

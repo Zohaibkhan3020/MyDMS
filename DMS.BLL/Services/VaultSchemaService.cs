@@ -21,24 +21,15 @@ namespace DMS.BLL.Services
             _configuration = configuration;
         }
 
-        public async Task RunSchemaAsync(
-            string databaseName)
+        public async Task RunSchemaAsync(string databaseName)
         {
-            var connectionString =
-                _configuration
-                    .GetConnectionString(
-                        "MasterConnection");
+            var connectionString = _configuration.GetConnectionString("MasterConnection");
 
-            var builder =
-                new SqlConnectionStringBuilder(
-                    connectionString);
+            var builder = new SqlConnectionStringBuilder(connectionString);
 
-            builder.InitialCatalog =
-                databaseName;
+            builder.InitialCatalog = databaseName;
 
-            using var connection =
-                new SqlConnection(
-                    builder.ConnectionString);
+            using var connection = new SqlConnection(builder.ConnectionString);
 
             await connection.OpenAsync();
 

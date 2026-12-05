@@ -886,6 +886,37 @@
         }
       }
     },
+    "/api/ObjectClass/save": {
+      "post": {
+        "tags": [
+          "ObjectClass"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveClassProperty"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveClassProperty"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveClassProperty"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/ObjectClass/by-object-type": {
       "get": {
         "tags": [
@@ -947,7 +978,7 @@
         }
       }
     },
-    "/api/ObjectProperty": {
+    "/api/ObjectProperty/create": {
       "post": {
         "tags": [
           "ObjectProperty"
@@ -976,7 +1007,9 @@
             "description": "OK"
           }
         }
-      },
+      }
+    },
+    "/api/ObjectProperty": {
       "put": {
         "tags": [
           "ObjectProperty"
@@ -2056,6 +2089,26 @@
         },
         "additionalProperties": false
       },
+      "ClassPropertyDto": {
+        "type": "object",
+        "properties": {
+          "propertyID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sortOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isNameProperty": {
+            "type": "boolean"
+          },
+          "isRequired": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
       "CreateFolderDto": {
         "type": "object",
         "properties": {
@@ -2558,6 +2611,35 @@
           },
           "payload": {
             "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SaveClassProperty": {
+        "type": "object",
+        "properties": {
+          "vaultID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "classID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "objectTypeID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "className": {
+            "type": "string",
+            "nullable": true
+          },
+          "properties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClassPropertyDto"
+            },
             "nullable": true
           }
         },

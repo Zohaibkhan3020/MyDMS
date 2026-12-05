@@ -533,16 +533,16 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "DocumentManagementSystem.Controllers.ObjectPropertyController",
-    "Method": "Create",
-    "RelativePath": "api/ObjectProperty",
+    "ContainingType": "DocumentManagementSystem.Controllers.ObjectClassController",
+    "Method": "Save",
+    "RelativePath": "api/ObjectClass/save",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
         "Name": "dto",
-        "Type": "DMS.BLL.DTOs.CreateObjectPropertyDto",
+        "Type": "DMS.BLL.DTOs.SaveClassProperty",
         "IsRequired": true
       }
     ],
@@ -644,6 +644,22 @@
         "Name": "ClassID",
         "Type": "System.Int32",
         "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "DocumentManagementSystem.Controllers.ObjectPropertyController",
+    "Method": "Create",
+    "RelativePath": "api/ObjectProperty/create",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "DMS.BLL.DTOs.CreateObjectPropertyDto",
+        "IsRequired": true
       }
     ],
     "ReturnTypes": []

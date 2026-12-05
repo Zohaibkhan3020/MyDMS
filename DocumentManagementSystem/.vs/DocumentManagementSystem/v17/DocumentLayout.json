@@ -3,69 +3,25 @@
   "WorkspaceRootPath": "D:\\MyDMS\\DocumentManagementSystem\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{0DD3A4E3-9EF0-4A60-9D33-07556A305CFE}|..\\DMS.DAL\\DMS.DAL.csproj|d:\\mydms\\dms.dal\\repositories\\objectpropertyrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{4D606B45-CF66-4D60-ACB6-FE33B8C0B9AF}|DocumentManagementSystem.csproj|d:\\mydms\\documentmanagementsystem\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{4D606B45-CF66-4D60-ACB6-FE33B8C0B9AF}|DocumentManagementSystem.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4D606B45-CF66-4D60-ACB6-FE33B8C0B9AF}|DocumentManagementSystem.csproj|d:\\mydms\\documentmanagementsystem\\controllers\\workflowcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4D606B45-CF66-4D60-ACB6-FE33B8C0B9AF}|DocumentManagementSystem.csproj|solutionrelative:controllers\\workflowcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0CD99443-D311-42D0-A871-006798809EB9}|..\\DMS.BLL\\DMS.BLL.csproj|d:\\mydms\\dms.bll\\services\\objectclassservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0DD3A4E3-9EF0-4A60-9D33-07556A305CFE}|..\\DMS.DAL\\DMS.DAL.csproj|d:\\mydms\\dms.dal\\repositories\\workflowrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0DD3A4E3-9EF0-4A60-9D33-07556A305CFE}|..\\DMS.DAL\\DMS.DAL.csproj|d:\\mydms\\dms.dal\\repositories\\objectclassrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0CD99443-D311-42D0-A871-006798809EB9}|..\\DMS.BLL\\DMS.BLL.csproj|d:\\mydms\\dms.bll\\services\\workflowservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0CD99443-D311-42D0-A871-006798809EB9}|..\\DMS.BLL\\DMS.BLL.csproj|d:\\mydms\\dms.bll\\interfaces\\iworkflowservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C866673-827C-4B8D-8C48-47AA0DD80E71}|..\\DMS.Domain\\DMS.Domain.csproj|d:\\mydms\\dms.domain\\entities\\workflowstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0DD3A4E3-9EF0-4A60-9D33-07556A305CFE}|..\\DMS.DAL\\DMS.DAL.csproj|d:\\mydms\\dms.dal\\interfaces\\iworkflowrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C866673-827C-4B8D-8C48-47AA0DD80E71}|..\\DMS.Domain\\DMS.Domain.csproj|d:\\mydms\\dms.domain\\entities\\server.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0CD99443-D311-42D0-A871-006798809EB9}|..\\DMS.BLL\\DMS.BLL.csproj|d:\\mydms\\dms.bll\\services\\emailbackgroundservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0CD99443-D311-42D0-A871-006798809EB9}|..\\DMS.BLL\\DMS.BLL.csproj|d:\\mydms\\dms.bll\\dtos\\createstatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0CD99443-D311-42D0-A871-006798809EB9}|..\\DMS.BLL\\DMS.BLL.csproj|d:\\mydms\\dms.bll\\dtos\\startworkflowdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0CD99443-D311-42D0-A871-006798809EB9}|..\\DMS.BLL\\DMS.BLL.csproj|d:\\mydms\\dms.bll\\services\\objectpropertyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4D606B45-CF66-4D60-ACB6-FE33B8C0B9AF}|DocumentManagementSystem.csproj|d:\\mydms\\documentmanagementsystem\\controllers\\serverscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4D606B45-CF66-4D60-ACB6-FE33B8C0B9AF}|DocumentManagementSystem.csproj|solutionrelative:controllers\\serverscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0CD99443-D311-42D0-A871-006798809EB9}|..\\DMS.BLL\\DMS.BLL.csproj|d:\\mydms\\dms.bll\\dtos\\createserverdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0DD3A4E3-9EF0-4A60-9D33-07556A305CFE}|..\\DMS.DAL\\DMS.DAL.csproj|d:\\mydms\\dms.dal\\interfaces\\iobjectpropertyrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0CD99443-D311-42D0-A871-006798809EB9}|..\\DMS.BLL\\DMS.BLL.csproj|d:\\mydms\\dms.bll\\interfaces\\iobjectpropertyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0CD99443-D311-42D0-A871-006798809EB9}|..\\DMS.BLL\\DMS.BLL.csproj|d:\\mydms\\dms.bll\\dms.bll.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4D606B45-CF66-4D60-ACB6-FE33B8C0B9AF}|DocumentManagementSystem.csproj|d:\\mydms\\documentmanagementsystem\\controllers\\objecttypecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4D606B45-CF66-4D60-ACB6-FE33B8C0B9AF}|DocumentManagementSystem.csproj|solutionrelative:controllers\\objecttypecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4D606B45-CF66-4D60-ACB6-FE33B8C0B9AF}|DocumentManagementSystem.csproj|d:\\mydms\\documentmanagementsystem\\controllers\\objectclasscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4D606B45-CF66-4D60-ACB6-FE33B8C0B9AF}|DocumentManagementSystem.csproj|solutionrelative:controllers\\objectclasscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0DD3A4E3-9EF0-4A60-9D33-07556A305CFE}|..\\DMS.DAL\\DMS.DAL.csproj|d:\\mydms\\dms.dal\\interfaces\\iobjectclassrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{4D606B45-CF66-4D60-ACB6-FE33B8C0B9AF}|DocumentManagementSystem.csproj|d:\\mydms\\documentmanagementsystem\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4D606B45-CF66-4D60-ACB6-FE33B8C0B9AF}|DocumentManagementSystem.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4D606B45-CF66-4D60-ACB6-FE33B8C0B9AF}|DocumentManagementSystem.csproj|d:\\mydms\\documentmanagementsystem\\controllers\\objectclasscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4D606B45-CF66-4D60-ACB6-FE33B8C0B9AF}|DocumentManagementSystem.csproj|solutionrelative:controllers\\objectclasscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -80,250 +36,78 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "ObjectPropertyRepository.cs",
-              "DocumentMoniker": "D:\\MyDMS\\DMS.DAL\\Repositories\\ObjectPropertyRepository.cs",
-              "RelativeDocumentMoniker": "..\\DMS.DAL\\Repositories\\ObjectPropertyRepository.cs",
-              "ToolTip": "D:\\MyDMS\\DMS.DAL\\Repositories\\ObjectPropertyRepository.cs",
-              "RelativeToolTip": "..\\DMS.DAL\\Repositories\\ObjectPropertyRepository.cs",
-              "ViewState": "AgIAAIgAAAAAAAAAAAAuwJoAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-18T15:22:44.903Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "WorkflowRepository.cs",
-              "DocumentMoniker": "D:\\MyDMS\\DMS.DAL\\Repositories\\WorkflowRepository.cs",
-              "RelativeDocumentMoniker": "..\\DMS.DAL\\Repositories\\WorkflowRepository.cs",
-              "ToolTip": "D:\\MyDMS\\DMS.DAL\\Repositories\\WorkflowRepository.cs",
-              "RelativeToolTip": "..\\DMS.DAL\\Repositories\\WorkflowRepository.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAAAkwC8AAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-17T13:11:14.262Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "WorkflowController.cs",
-              "DocumentMoniker": "D:\\MyDMS\\DocumentManagementSystem\\Controllers\\WorkflowController.cs",
-              "RelativeDocumentMoniker": "Controllers\\WorkflowController.cs",
-              "ToolTip": "D:\\MyDMS\\DocumentManagementSystem\\Controllers\\WorkflowController.cs",
-              "RelativeToolTip": "Controllers\\WorkflowController.cs",
-              "ViewState": "AgIAACYAAAAAAAAAAAAIwC4AAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-17T13:11:44.971Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "IWorkflowRepository.cs",
-              "DocumentMoniker": "D:\\MyDMS\\DMS.DAL\\Interfaces\\IWorkflowRepository.cs",
-              "RelativeDocumentMoniker": "..\\DMS.DAL\\Interfaces\\IWorkflowRepository.cs",
-              "ToolTip": "D:\\MyDMS\\DMS.DAL\\Interfaces\\IWorkflowRepository.cs",
-              "RelativeToolTip": "..\\DMS.DAL\\Interfaces\\IWorkflowRepository.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAA5wBEAAABRAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-17T16:11:49.753Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "IWorkflowService.cs",
-              "DocumentMoniker": "D:\\MyDMS\\DMS.BLL\\Interfaces\\IWorkflowService.cs",
-              "RelativeDocumentMoniker": "..\\DMS.BLL\\Interfaces\\IWorkflowService.cs",
-              "ToolTip": "D:\\MyDMS\\DMS.BLL\\Interfaces\\IWorkflowService.cs",
-              "RelativeToolTip": "..\\DMS.BLL\\Interfaces\\IWorkflowService.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAwwA8AAABBAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-17T15:32:37.588Z",
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\MyDMS\\DocumentManagementSystem\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "D:\\MyDMS\\DocumentManagementSystem\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-05T15:02:27.511Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "WorkflowService.cs",
-              "DocumentMoniker": "D:\\MyDMS\\DMS.BLL\\Services\\WorkflowService.cs",
-              "RelativeDocumentMoniker": "..\\DMS.BLL\\Services\\WorkflowService.cs",
-              "ToolTip": "D:\\MyDMS\\DMS.BLL\\Services\\WorkflowService.cs",
-              "RelativeToolTip": "..\\DMS.BLL\\Services\\WorkflowService.cs",
-              "ViewState": "AgIAADEAAAAAAAAAAAAcwF4AAAAIAAAAAAAAAA==",
+              "Title": "IObjectClassRepository.cs",
+              "DocumentMoniker": "D:\\MyDMS\\DMS.DAL\\Interfaces\\IObjectClassRepository.cs",
+              "RelativeDocumentMoniker": "..\\DMS.DAL\\Interfaces\\IObjectClassRepository.cs",
+              "ToolTip": "D:\\MyDMS\\DMS.DAL\\Interfaces\\IObjectClassRepository.cs",
+              "RelativeToolTip": "..\\DMS.DAL\\Interfaces\\IObjectClassRepository.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-17T15:36:09.228Z",
+              "WhenOpened": "2026-08-16T18:33:15.824Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ObjectClassService.cs",
+              "DocumentMoniker": "D:\\MyDMS\\DMS.BLL\\Services\\ObjectClassService.cs",
+              "RelativeDocumentMoniker": "..\\DMS.BLL\\Services\\ObjectClassService.cs",
+              "ToolTip": "D:\\MyDMS\\DMS.BLL\\Services\\ObjectClassService.cs",
+              "RelativeToolTip": "..\\DMS.BLL\\Services\\ObjectClassService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-16T18:30:42.604Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "WorkflowState.cs",
-              "DocumentMoniker": "D:\\MyDMS\\DMS.Domain\\Entities\\WorkflowState.cs",
-              "RelativeDocumentMoniker": "..\\DMS.Domain\\Entities\\WorkflowState.cs",
-              "ToolTip": "D:\\MyDMS\\DMS.Domain\\Entities\\WorkflowState.cs",
-              "RelativeToolTip": "..\\DMS.Domain\\Entities\\WorkflowState.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA0AAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-17T17:17:55.985Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Server.cs",
-              "DocumentMoniker": "D:\\MyDMS\\DMS.Domain\\Entities\\Server.cs",
-              "RelativeDocumentMoniker": "..\\DMS.Domain\\Entities\\Server.cs",
-              "ToolTip": "D:\\MyDMS\\DMS.Domain\\Entities\\Server.cs",
-              "RelativeToolTip": "..\\DMS.Domain\\Entities\\Server.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAwAAAAWAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-16T18:05:26.332Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "EmailBackgroundService.cs",
-              "DocumentMoniker": "D:\\MyDMS\\DMS.BLL\\Services\\EmailBackgroundService.cs",
-              "RelativeDocumentMoniker": "..\\DMS.BLL\\Services\\EmailBackgroundService.cs",
-              "ToolTip": "D:\\MyDMS\\DMS.BLL\\Services\\EmailBackgroundService.cs",
-              "RelativeToolTip": "..\\DMS.BLL\\Services\\EmailBackgroundService.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAuwBsAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-17T18:53:30.006Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "CreateStateDto.cs",
-              "DocumentMoniker": "D:\\MyDMS\\DMS.BLL\\DTOs\\CreateStateDto.cs",
-              "RelativeDocumentMoniker": "..\\DMS.BLL\\DTOs\\CreateStateDto.cs",
-              "ToolTip": "D:\\MyDMS\\DMS.BLL\\DTOs\\CreateStateDto.cs",
-              "RelativeToolTip": "..\\DMS.BLL\\DTOs\\CreateStateDto.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAxwAoAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-17T18:35:56.043Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "StartWorkflowDto.cs",
-              "DocumentMoniker": "D:\\MyDMS\\DMS.BLL\\DTOs\\StartWorkflowDto.cs",
-              "RelativeDocumentMoniker": "..\\DMS.BLL\\DTOs\\StartWorkflowDto.cs",
-              "ToolTip": "D:\\MyDMS\\DMS.BLL\\DTOs\\StartWorkflowDto.cs",
-              "RelativeToolTip": "..\\DMS.BLL\\DTOs\\StartWorkflowDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-17T17:19:52.739Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "ObjectPropertyService.cs",
-              "DocumentMoniker": "D:\\MyDMS\\DMS.BLL\\Services\\ObjectPropertyService.cs",
-              "RelativeDocumentMoniker": "..\\DMS.BLL\\Services\\ObjectPropertyService.cs",
-              "ToolTip": "D:\\MyDMS\\DMS.BLL\\Services\\ObjectPropertyService.cs",
-              "RelativeToolTip": "..\\DMS.BLL\\Services\\ObjectPropertyService.cs",
-              "ViewState": "AgIAAE4AAAAAAAAAAAAuwE8AAAAUAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-15T21:09:36.542Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "ServersController.cs",
-              "DocumentMoniker": "D:\\MyDMS\\DocumentManagementSystem\\Controllers\\ServersController.cs",
-              "RelativeDocumentMoniker": "Controllers\\ServersController.cs",
-              "ToolTip": "D:\\MyDMS\\DocumentManagementSystem\\Controllers\\ServersController.cs",
-              "RelativeToolTip": "Controllers\\ServersController.cs",
-              "ViewState": "AgIAABgAAAAAAAAAAAAcwDEAAAAwAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-16T18:03:15.031Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "CreateServerDto.cs",
-              "DocumentMoniker": "D:\\MyDMS\\DMS.BLL\\DTOs\\CreateServerDto.cs",
-              "RelativeDocumentMoniker": "..\\DMS.BLL\\DTOs\\CreateServerDto.cs",
-              "ToolTip": "D:\\MyDMS\\DMS.BLL\\DTOs\\CreateServerDto.cs",
-              "RelativeToolTip": "..\\DMS.BLL\\DTOs\\CreateServerDto.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAoAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-16T18:04:10.738Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "IObjectPropertyRepository.cs",
-              "DocumentMoniker": "D:\\MyDMS\\DMS.DAL\\Interfaces\\IObjectPropertyRepository.cs",
-              "RelativeDocumentMoniker": "..\\DMS.DAL\\Interfaces\\IObjectPropertyRepository.cs",
-              "ToolTip": "D:\\MyDMS\\DMS.DAL\\Interfaces\\IObjectPropertyRepository.cs",
-              "RelativeToolTip": "..\\DMS.DAL\\Interfaces\\IObjectPropertyRepository.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAjwA0AAAAxAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-15T21:14:13.608Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "IObjectPropertyService.cs",
-              "DocumentMoniker": "D:\\MyDMS\\DMS.BLL\\Interfaces\\IObjectPropertyService.cs",
-              "RelativeDocumentMoniker": "..\\DMS.BLL\\Interfaces\\IObjectPropertyService.cs",
-              "ToolTip": "D:\\MyDMS\\DMS.BLL\\Interfaces\\IObjectPropertyService.cs",
-              "RelativeToolTip": "..\\DMS.BLL\\Interfaces\\IObjectPropertyService.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-15T21:09:25.256Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "DMS.BLL.csproj",
-              "DocumentMoniker": "D:\\MyDMS\\DMS.BLL\\DMS.BLL.csproj",
-              "RelativeDocumentMoniker": "..\\DMS.BLL\\DMS.BLL.csproj",
-              "ToolTip": "D:\\MyDMS\\DMS.BLL\\DMS.BLL.csproj",
-              "RelativeToolTip": "..\\DMS.BLL\\DMS.BLL.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-05-15T21:09:10.575Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "ObjectTypeController.cs",
-              "DocumentMoniker": "D:\\MyDMS\\DocumentManagementSystem\\Controllers\\ObjectTypeController.cs",
-              "RelativeDocumentMoniker": "Controllers\\ObjectTypeController.cs",
-              "ToolTip": "D:\\MyDMS\\DocumentManagementSystem\\Controllers\\ObjectTypeController.cs",
-              "RelativeToolTip": "Controllers\\ObjectTypeController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAArAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-15T21:03:57.247Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "ObjectClassController.cs",
-              "DocumentMoniker": "D:\\MyDMS\\DocumentManagementSystem\\Controllers\\ObjectClassController.cs",
-              "RelativeDocumentMoniker": "Controllers\\ObjectClassController.cs",
-              "ToolTip": "D:\\MyDMS\\DocumentManagementSystem\\Controllers\\ObjectClassController.cs",
-              "RelativeToolTip": "Controllers\\ObjectClassController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-15T21:02:51.903Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 4,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\MyDMS\\DocumentManagementSystem\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
               "ToolTip": "D:\\MyDMS\\DocumentManagementSystem\\Program.cs",
               "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAABUAAAAAAAAAAAAAAB0AAABRAAAAAAAAAA==",
+              "ViewState": "AgIAAGUAAAAAAAAAAAAkwHsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-15T21:00:50.87Z"
+              "WhenOpened": "2026-08-16T18:18:03.888Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ObjectClassRepository.cs",
+              "DocumentMoniker": "D:\\MyDMS\\DMS.DAL\\Repositories\\ObjectClassRepository.cs",
+              "RelativeDocumentMoniker": "..\\DMS.DAL\\Repositories\\ObjectClassRepository.cs",
+              "ToolTip": "D:\\MyDMS\\DMS.DAL\\Repositories\\ObjectClassRepository.cs",
+              "RelativeToolTip": "..\\DMS.DAL\\Repositories\\ObjectClassRepository.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAA0AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-16T17:15:26.287Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ObjectClassController.cs",
+              "DocumentMoniker": "D:\\MyDMS\\DocumentManagementSystem\\Controllers\\ObjectClassController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ObjectClassController.cs",
+              "ToolTip": "D:\\MyDMS\\DocumentManagementSystem\\Controllers\\ObjectClassController.cs",
+              "RelativeToolTip": "Controllers\\ObjectClassController.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAiwCEAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-13T15:30:30.294Z",
+              "EditorCaption": ""
             }
           ]
         }

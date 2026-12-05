@@ -85,6 +85,8 @@ D:\New folder\DocumentManagementSystem\obj\Debug\net8.0\DocumentManagementSystem
 D:\New folder\DocumentManagementSystem\obj\Debug\net8.0\DocumentManagementSystem.genruntimeconfig.cache
 D:\New folder\DocumentManagementSystem\obj\Debug\net8.0\ref\DocumentManagementSystem.dll
 D:\New folder\DocumentManagementSystem\bin\Debug\net8.0\Newtonsoft.Json.dll
+D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\itext.forms.dll
+D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\itext.sign.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\appsettings.Development.json
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\appsettings.json
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\DocumentManagementSystem.staticwebassets.endpoints.json
@@ -102,12 +104,10 @@ D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\BCrypt-Net-Next.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\Dapper.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\itext.barcodes.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\itext.bouncy-castle-connector.dll
-D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\itext.forms.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\itext.io.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\itext.kernel.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\itext.layout.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\itext.pdfa.dll
-D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\itext.sign.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\itext.styledxmlparser.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\itext.svg.dll
 D:\MyDMS\DocumentManagementSystem\bin\Debug\net8.0\itext.commons.dll

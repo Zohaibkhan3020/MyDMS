@@ -1,19 +1,18 @@
 ﻿
 using Dapper;
+using DMS.BLL.DTOs;
 using DMS.DAL.Interfaces;
 using DMS.Domain.Entities;
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
+using System.Reflection;
 
 namespace DMS.DAL.Repositories
 {
 
-    public class ObjectClassRepository
-        : IObjectClassRepository
+    public class ObjectClassRepository : IObjectClassRepository
     {
-        public async Task<int>
-            InsertAsync(
-                string connectionString,
-                ObjectClass model)
+        public async Task<int> InsertAsync(string connectionString,ObjectClass model)
         {
             var sql = @"
 
@@ -51,7 +50,138 @@ SELECT CAST(SCOPE_IDENTITY() AS INT)
                     sql,
                     model);
         }
+        public async Task<int> SaveAsync(SqlConnection connection, SaveClassProperty dto)
+        {
 
+            await connection.OpenAsync();
+
+            using var transaction =
+                connection.BeginTransaction();
+
+            try
+            {
+                int classId = dto.ClassID;
+
+                // ====================================
+                // CREATE CLASS
+                // ====================================
+
+                if (classId <= 0)
+                {
+                    var insertClassSql = @"
+                    INSERT INTO OBJECT_CLASSES
+                    (
+                        ObjectTypeID,
+                        ClassName,
+                        IsActive,
+                        CreatedOn,
+                        CreatedBy
+                    )
+                    VALUES
+                    (
+                        @ObjectTypeID,
+                        @ClassName,
+                        1,
+                        GETDATE(),
+                        1
+                    );
+
+                    SELECT CAST(SCOPE_IDENTITY() AS INT);
+                ";
+
+                    classId =
+                        await connection.ExecuteScalarAsync<int>(
+                            insertClassSql,
+                            new
+                            {
+                                dto.ObjectTypeID,
+                                dto.ClassName
+                            },
+                            transaction);
+                }
+                else
+                {
+                    // ====================================
+                    // UPDATE CLASS
+                    // ====================================
+
+                    var updateClassSql = @"
+                    UPDATE OBJECT_CLASSES
+                    SET
+                        ClassName = @ClassName
+                    WHERE
+                        ClassID = @ClassID
+                    AND
+                        ObjectTypeID = @ObjectTypeID;
+                ";
+
+                    await connection.ExecuteAsync(
+                        updateClassSql,
+                        new
+                        {
+                            ClassID = classId,
+                            dto.ObjectTypeID,
+                            dto.ClassName
+                        },
+                        transaction);
+                }
+
+
+                if (dto.Properties != null && dto.Properties.Count > 0)
+                {
+                    var insertPropertySql = @"
+                    INSERT INTO Class_Property
+                    (
+                        PropertyID,
+                        ClassID,
+                        IsRequired,
+                        SortOrder,
+                        IsName
+                    )
+                    VALUES
+                    (
+                        @PropertyID,
+                        @ClassID,
+                        @IsRequired,
+                        @SortOrder,
+                        @IsName
+                    );
+                ";
+
+                    foreach (var property in dto.Properties)
+                    {
+                        await connection.ExecuteAsync(insertPropertySql,
+                            new
+                            {
+                                property.PropertyID,
+
+                                ClassID = classId,
+
+                                property.IsRequired,
+
+                                property.SortOrder,
+
+                                IsName = property.IsNameProperty
+                            },
+                            transaction);
+                    }
+                }
+
+                // ====================================
+                // COMMIT
+                // ====================================
+
+                transaction.Commit();
+
+                return classId;
+            }
+            catch
+            {
+                transaction.Rollback();
+
+                throw;
+            }
+        }
         public async Task UpdateAsync(
             string connectionString,
             ObjectClass model)
