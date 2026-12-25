@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "D:\\MyDMS\\DocumentManagementSystem\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{4D606B45-CF66-4D60-ACB6-FE33B8C0B9AF}|DocumentManagementSystem.csproj|d:\\mydms\\documentmanagementsystem\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{4D606B45-CF66-4D60-ACB6-FE33B8C0B9AF}|DocumentManagementSystem.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{0CD99443-D311-42D0-A871-006798809EB9}|..\\DMS.BLL\\DMS.BLL.csproj|d:\\mydms\\dms.bll\\services\\objectclassservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -27,11 +31,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\MyDMS\\DocumentManagementSystem\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "D:\\MyDMS\\DocumentManagementSystem\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-05T15:02:27.511Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "IObjectClassRepository.cs",
               "DocumentMoniker": "D:\\MyDMS\\DMS.DAL\\Interfaces\\IObjectClassRepository.cs",
               "RelativeDocumentMoniker": "..\\DMS.DAL\\Interfaces\\IObjectClassRepository.cs",
@@ -43,20 +60,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "ObjectClassService.cs",
               "DocumentMoniker": "D:\\MyDMS\\DMS.BLL\\Services\\ObjectClassService.cs",
               "RelativeDocumentMoniker": "..\\DMS.BLL\\Services\\ObjectClassService.cs",
               "ToolTip": "D:\\MyDMS\\DMS.BLL\\Services\\ObjectClassService.cs",
               "RelativeToolTip": "..\\DMS.BLL\\Services\\ObjectClassService.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAAQwBEAAAA3AAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAA3AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-16T18:30:42.604Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-16T18:30:42.604Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\MyDMS\\DocumentManagementSystem\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
@@ -68,7 +84,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "ObjectClassRepository.cs",
               "DocumentMoniker": "D:\\MyDMS\\DMS.DAL\\Repositories\\ObjectClassRepository.cs",
               "RelativeDocumentMoniker": "..\\DMS.DAL\\Repositories\\ObjectClassRepository.cs",
@@ -76,11 +92,12 @@
               "RelativeToolTip": "..\\DMS.DAL\\Repositories\\ObjectClassRepository.cs",
               "ViewState": "AgIAAAwAAAAAAAAAAAAAAA0AAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-16T17:15:26.287Z"
+              "WhenOpened": "2026-08-16T17:15:26.287Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "ObjectClassController.cs",
               "DocumentMoniker": "D:\\MyDMS\\DocumentManagementSystem\\Controllers\\ObjectClassController.cs",
               "RelativeDocumentMoniker": "Controllers\\ObjectClassController.cs",
@@ -88,7 +105,8 @@
               "RelativeToolTip": "Controllers\\ObjectClassController.cs",
               "ViewState": "AgIAABgAAAAAAAAAAAAiwCEAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-13T15:30:30.294Z"
+              "WhenOpened": "2026-08-13T15:30:30.294Z",
+              "EditorCaption": ""
             }
           ]
         }

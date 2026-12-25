@@ -35,7 +35,7 @@ namespace DMS.BLL.Services
 
             if (user == null)
             {
-                throw new Exception("Invalid Username");
+                throw new UnauthorizedAccessException("Invalid username or password.");
             }
             
             var validPassword = BCrypt.Net.BCrypt.Verify(dto.Password,user.PasswordHash);
@@ -43,7 +43,7 @@ namespace DMS.BLL.Services
             if (!validPassword)
             {
                 await _userRepository.IncreaseFailedAttempts(user.UserID);
-                throw new Exception("Invalid Password");
+                throw new UnauthorizedAccessException("Invalid username or password.");
             }
             await _userRepository.UpdateLoginSuccess(user.UserID);
             var token = _jwtTokenGenerator.GenerateToken(user);
@@ -68,7 +68,7 @@ namespace DMS.BLL.Services
 
                 BrowserInfo = browser,
 
-                ExpiryTime = DateTime.Now.AddHours(1),
+                ExpiryTime = DateTime.Now.AddHours(8),
 
                 IsActive = true
 
@@ -99,6 +99,9 @@ namespace DMS.BLL.Services
         }
         private string GetBrowser(string userAgent)
         {
+            if (string.IsNullOrWhiteSpace(userAgent))
+                return "Unknown Browser";
+
             if (userAgent.Contains("Edg"))
                 return "Microsoft Edge";
 
